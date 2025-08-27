@@ -1,0 +1,1757 @@
+2025-08-20 13:15:45,703 INFO root 开始处理图片: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDcqVb8lACsqTAmXDS_xCVubOeHslV90Z84vYEhkbznbYp_cc386F19NG0ft5CQOZ7&q-sign-time=1755694271;1755697871&q-key-time=1755694271;1755697871&q-header-list=host&q-url-param-list=&q-signature=d6c3ac0440910518f409434c5b0db8fe377c6986&x-cos-security-token=mGy9VdEYEWqpFnhNEjR4DBIvgf2UlqKa4d2db7b82b31962c81e5f61612a9c407gjRbLGAvjAqy0lBnomLpHWIb6kU2hGaaCZrWCiNfy37rt9gdwyxZhkCPeAMVMcaDEbQC3ZVjjYw33XI8-LxhUPmlJd6UBfydBm6XOZLU2PdG0KaXXQfs98VDGfgUIOuUxMHInNLDio7YLUIkhmkPNe4R_2vHgUJnv6BN56uZffKvJ7117hqyfmI3NpNvsVS3TcNP0GtGyTzFYbWlzzY731NAa-JLonpNkz6J6s7eRm3_U0FKK_KrKjtXew-DGSxmF0TUHYHEAnpgbDuOqgskmg
+2025-08-20 13:15:45,757 INFO root 调用视觉理解API分析图片错误...
+2025-08-20 13:15:45,757 INFO root 开始调用视觉理解API分析图片: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDcqVb8lACsqTAmXDS_xCVubOeHslV90Z84vYEhkbznbYp_cc386F19NG0ft5CQOZ7&q-sign-time=1755694271;1755697871&q-key-time=1755694271;1755697871&q-header-list=host&q-url-param-list=&q-signature=d6c3ac0440910518f409434c5b0db8fe377c6986&x-cos-security-token=mGy9VdEYEWqpFnhNEjR4DBIvgf2UlqKa4d2db7b82b31962c81e5f61612a9c407gjRbLGAvjAqy0lBnomLpHWIb6kU2hGaaCZrWCiNfy37rt9gdwyxZhkCPeAMVMcaDEbQC3ZVjjYw33XI8-LxhUPmlJd6UBfydBm6XOZLU2PdG0KaXXQfs98VDGfgUIOuUxMHInNLDio7YLUIkhmkPNe4R_2vHgUJnv6BN56uZffKvJ7117hqyfmI3NpNvsVS3TcNP0GtGyTzFYbWlzzY731NAa-JLonpNkz6J6s7eRm3_U0FKK_KrKjtXew-DGSxmF0TUHYHEAnpgbDuOqgskmg
+2025-08-20 13:15:48,277 INFO httpx HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-20 13:15:48,285 INFO root 视觉理解API返回内容: ```json
+{
+  "errors": [
+    "27 + 16 - 15 = 28",
+    "14 + 15 - 11 = 40"
+  ],
+  "summary": "小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！"
+}
+```
+2025-08-20 13:15:48,285 INFO root 清理后的返回内容: {
+  "errors": [
+    "27 + 16 - 15 = 28",
+    "14 + 15 - 11 = 40"
+  ],
+  "summary": "小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！"
+}
+2025-08-20 13:15:48,285 INFO root 成功解析视觉理解API返回结果: {'errors': ['27 + 16 - 15 = 28', '14 + 15 - 11 = 40'], 'summary': '小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！'}
+2025-08-20 13:15:48,285 INFO root 视觉理解API返回检查结果: 2
+2025-08-20 13:15:48,317 INFO root 下载原始图片字节...
+2025-08-20 13:15:48,386 INFO httpx HTTP Request: GET https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDcqVb8lACsqTAmXDS_xCVubOeHslV90Z84vYEhkbznbYp_cc386F19NG0ft5CQOZ7&q-sign-time=1755694271;1755697871&q-key-time=1755694271;1755697871&q-header-list=host&q-url-param-list=&q-signature=d6c3ac0440910518f409434c5b0db8fe377c6986&x-cos-security-token=mGy9VdEYEWqpFnhNEjR4DBIvgf2UlqKa4d2db7b82b31962c81e5f61612a9c407gjRbLGAvjAqy0lBnomLpHWIb6kU2hGaaCZrWCiNfy37rt9gdwyxZhkCPeAMVMcaDEbQC3ZVjjYw33XI8-LxhUPmlJd6UBfydBm6XOZLU2PdG0KaXXQfs98VDGfgUIOuUxMHInNLDio7YLUIkhmkPNe4R_2vHgUJnv6BN56uZffKvJ7117hqyfmI3NpNvsVS3TcNP0GtGyTzFYbWlzzY731NAa-JLonpNkz6J6s7eRm3_U0FKK_KrKjtXew-DGSxmF0TUHYHEAnpgbDuOqgskmg "HTTP/1.1 200 OK"
+2025-08-20 13:15:48,393 INFO root 并行调用OCR和TTS服务...
+2025-08-20 13:15:48,393 INFO root 开始下载图片进行OCR处理: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDcqVb8lACsqTAmXDS_xCVubOeHslV90Z84vYEhkbznbYp_cc386F19NG0ft5CQOZ7&q-sign-time=1755694271;1755697871&q-key-time=1755694271;1755697871&q-header-list=host&q-url-param-list=&q-signature=d6c3ac0440910518f409434c5b0db8fe377c6986&x-cos-security-token=mGy9VdEYEWqpFnhNEjR4DBIvgf2UlqKa4d2db7b82b31962c81e5f61612a9c407gjRbLGAvjAqy0lBnomLpHWIb6kU2hGaaCZrWCiNfy37rt9gdwyxZhkCPeAMVMcaDEbQC3ZVjjYw33XI8-LxhUPmlJd6UBfydBm6XOZLU2PdG0KaXXQfs98VDGfgUIOuUxMHInNLDio7YLUIkhmkPNe4R_2vHgUJnv6BN56uZffKvJ7117hqyfmI3NpNvsVS3TcNP0GtGyTzFYbWlzzY731NAa-JLonpNkz6J6s7eRm3_U0FKK_KrKjtXew-DGSxmF0TUHYHEAnpgbDuOqgskmg
+2025-08-20 13:15:48,393 INFO root 开始生成TTS音频，文本内容: 小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！
+2025-08-20 13:15:48,429 INFO httpx HTTP Request: GET https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDcqVb8lACsqTAmXDS_xCVubOeHslV90Z84vYEhkbznbYp_cc386F19NG0ft5CQOZ7&q-sign-time=1755694271;1755697871&q-key-time=1755694271;1755697871&q-header-list=host&q-url-param-list=&q-signature=d6c3ac0440910518f409434c5b0db8fe377c6986&x-cos-security-token=mGy9VdEYEWqpFnhNEjR4DBIvgf2UlqKa4d2db7b82b31962c81e5f61612a9c407gjRbLGAvjAqy0lBnomLpHWIb6kU2hGaaCZrWCiNfy37rt9gdwyxZhkCPeAMVMcaDEbQC3ZVjjYw33XI8-LxhUPmlJd6UBfydBm6XOZLU2PdG0KaXXQfs98VDGfgUIOuUxMHInNLDio7YLUIkhmkPNe4R_2vHgUJnv6BN56uZffKvJ7117hqyfmI3NpNvsVS3TcNP0GtGyTzFYbWlzzY731NAa-JLonpNkz6J6s7eRm3_U0FKK_KrKjtXew-DGSxmF0TUHYHEAnpgbDuOqgskmg "HTTP/1.1 200 OK"
+2025-08-20 13:15:48,435 INFO root 图片下载完成，大小: 263785 字节
+2025-08-20 13:15:48,435 INFO root 开始调用TextIn OCR服务...
+2025-08-20 13:15:50,494 INFO httpx HTTP Request: POST https://api.textin.com/ai/service/v1/pdf_to_markdown?pdf_pwd=&dpi=144&page_start=0&page_count=1000&apply_document_tree=0&markdown_details=1&page_details=0&table_flavor=md&get_image=none&parse_mode=scan "HTTP/1.1 200 OK"
+2025-08-20 13:15:50,495 INFO root OCR服务响应状态码: 200
+2025-08-20 13:15:50,495 INFO root 提取的OCR结果数: 24
+2025-08-20 13:15:50,496 INFO root OCR结果详情: [
+  {
+    "text": "$49-33+26=$",
+    "position": [
+      198,
+      200,
+      993,
+      178,
+      996,
+      272,
+      202,
+      286
+    ]
+  },
+  {
+    "text": "$28-11+16=33$",
+    "position": [
+      198,
+      200,
+      993,
+      178,
+      996,
+      272,
+      202,
+      286
+    ]
+  },
+  {
+    "text": "$45-34+18=29$",
+    "position": [
+      151,
+      257,
+      992,
+      257,
+      997,
+      400,
+      151,
+      400
+    ]
+  },
+  {
+    "text": "$28+15-11=32$",
+    "position": [
+      151,
+      257,
+      992,
+      257,
+      997,
+      400,
+      151,
+      400
+    ]
+  },
+  {
+    "text": "$35-22+17=30$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$7+13-12=2$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$34-1+15=$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$20+18=$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$50-31+6=35$",
+    "position": [
+      190,
+      633,
+      996,
+      633,
+      996,
+      735,
+      190,
+      735
+    ]
+  },
+  {
+    "text": "$29+16-11=30$",
+    "position": [
+      190,
+      633,
+      996,
+      633,
+      996,
+      735,
+      190,
+      735
+    ]
+  },
+  {
+    "text": "$14+15-11=40$",
+    "position": [
+      171,
+      742,
+      997,
+      742,
+      997,
+      823,
+      171,
+      823
+    ]
+  },
+  {
+    "text": "$8+11-15=2$",
+    "position": [
+      171,
+      742,
+      997,
+      742,
+      997,
+      823,
+      171,
+      823
+    ]
+  },
+  {
+    "text": "$15+13-0=$",
+    "position": [
+      172,
+      816,
+      999,
+      816,
+      999,
+      911,
+      172,
+      911
+    ]
+  },
+  {
+    "text": "$9-15+11=33$",
+    "position": [
+      172,
+      816,
+      999,
+      816,
+      999,
+      911,
+      172,
+      911
+    ]
+  },
+  {
+    "text": "$33-0+8=$",
+    "position": [
+      193,
+      906,
+      1001,
+      906,
+      1001,
+      997,
+      193,
+      997
+    ]
+  },
+  {
+    "text": "$27+16-15=29$",
+    "position": [
+      193,
+      906,
+      1001,
+      906,
+      1001,
+      997,
+      193,
+      997
+    ]
+  },
+  {
+    "text": "$46-23+11=0$",
+    "position": [
+      229,
+      1063,
+      1006,
+      1063,
+      1006,
+      1155,
+      229,
+      1155
+    ]
+  },
+  {
+    "text": "$26+15-11=30$",
+    "position": [
+      229,
+      1063,
+      1006,
+      1063,
+      1006,
+      1155,
+      229,
+      1155
+    ]
+  },
+  {
+    "text": "$46-33+22=35$",
+    "position": [
+      176,
+      1159,
+      1009,
+      1159,
+      1009,
+      1251,
+      176,
+      1251
+    ]
+  },
+  {
+    "text": "$49-13+13=49$",
+    "position": [
+      176,
+      1159,
+      1009,
+      1159,
+      1009,
+      1251,
+      176,
+      1251
+    ]
+  },
+  {
+    "text": "$45-41+10=10$",
+    "position": [
+      189,
+      1249,
+      1013,
+      1263,
+      1010,
+      1346,
+      189,
+      1342
+    ]
+  },
+  {
+    "text": "$48-18+12=4$",
+    "position": [
+      189,
+      1249,
+      1013,
+      1263,
+      1010,
+      1346,
+      189,
+      1342
+    ]
+  },
+  {
+    "text": "$34-1+1=$",
+    "position": [
+      182,
+      1345,
+      1013,
+      1356,
+      1011,
+      1445,
+      179,
+      1435
+    ]
+  },
+  {
+    "text": "$27-13+12=30$",
+    "position": [
+      182,
+      1345,
+      1013,
+      1356,
+      1011,
+      1445,
+      179,
+      1435
+    ]
+  }
+]
+2025-08-20 13:15:51,238 INFO httpx HTTP Request: POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation "HTTP/1.1 200 OK"
+2025-08-20 13:15:51,239 INFO root TTS服务响应状态码: 200
+2025-08-20 13:15:51,239 INFO root TTS音频生成完成
+2025-08-20 13:15:51,239 INFO root OCR识别结果数: 24
+2025-08-20 13:15:51,239 INFO root TTS语音生成完成。
+2025-08-20 13:15:51,239 INFO root 开始模糊匹配错误算式与OCR结果...
+2025-08-20 13:15:51,239 INFO root 比较: '27161528' vs '493326' = 40.0%
+2025-08-20 13:15:51,239 INFO root 比较: '27161528' vs '28111633' = 50.0%
+2025-08-20 13:15:51,239 INFO root 比较: '27161528' vs '45341829' = 36.36363636363637%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '28151132' = 53.333333333333336%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '35221730' = 40.0%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '713122' = 66.66666666666667%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '34115' = 60.0%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '2018' = 66.66666666666667%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '5031635' = 46.15384615384615%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '29161130' = 61.53846153846154%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '14151140' = 50.0%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '811152' = 66.66666666666667%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '15130' = 44.44444444444444%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '9151133' = 36.36363636363637%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '3308' = 40.0%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '27161529' = 93.33333333333333%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '4623110' = 50.0%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '26151130' = 66.66666666666667%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '46332235' = 36.36363636363637%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '49131349' = 30.76923076923077%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '45411010' = 33.333333333333336%
+2025-08-20 13:15:51,240 INFO root 比较: '27161528' vs '4818124' = 46.15384615384615%
+2025-08-20 13:15:51,241 INFO root 比较: '27161528' vs '3411' = 50.0%
+2025-08-20 13:15:51,241 INFO root 比较: '27161528' vs '27131230' = 71.42857142857143%
+2025-08-20 13:15:51,241 INFO root 模糊匹配成功: '27 + 16 - 15 = 28' -> '$27+16-15=29$' (相似度: 93.33333333333333%)
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '493326' = 25.0%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '28111633' = 46.15384615384615%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '45341829' = 50.0%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '28151132' = 57.14285714285714%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '35221730' = 46.15384615384615%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '713122' = 44.44444444444444%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '34115' = 66.66666666666667%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '2018' = 40.0%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '5031635' = 36.36363636363637%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '29161130' = 57.14285714285714%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '14151140' = 100.0%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '811152' = 60.0%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '15130' = 66.66666666666667%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '9151133' = 61.53846153846154%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '3308' = 40.0%
+2025-08-20 13:15:51,241 INFO root 比较: '14151140' vs '27161529' = 50.0%
+2025-08-20 13:15:51,242 INFO root 比较: '14151140' vs '4623110' = 57.14285714285714%
+2025-08-20 13:15:51,242 INFO root 比较: '14151140' vs '26151130' = 71.42857142857143%
+2025-08-20 13:15:51,242 INFO root 比较: '14151140' vs '46332235' = 33.333333333333336%
+2025-08-20 13:15:51,242 INFO root 比较: '14151140' vs '49131349' = 53.333333333333336%
+2025-08-20 13:15:51,242 INFO root 比较: '14151140' vs '45411010' = 71.42857142857143%
+2025-08-20 13:15:51,242 INFO root 比较: '14151140' vs '4818124' = 57.14285714285714%
+2025-08-20 13:15:51,242 INFO root 比较: '14151140' vs '3411' = 75.0%
+2025-08-20 13:15:51,242 INFO root 比较: '14151140' vs '27131230' = 50.0%
+2025-08-20 13:15:51,242 INFO root 模糊匹配成功: '14 + 15 - 11 = 40' -> '$14+15-11=40$' (相似度: 100.0%)
+2025-08-20 13:15:51,242 INFO root 成功定位错误算式数: 2
+2025-08-20 13:15:51,242 INFO root 高亮显示错误位置数: 2
+2025-08-20 13:15:51,242 INFO root 开始处理图片高亮，错误位置数: 2
+2025-08-20 13:15:51,268 INFO root 绘制第1个错误高亮区域: [193, 906, 1001, 906, 1001, 997, 193, 997]
+2025-08-20 13:15:51,268 INFO root 绘制第2个错误高亮区域: [171, 742, 997, 742, 997, 823, 171, 823]
+2025-08-20 13:15:51,681 INFO root 图片高亮处理完成，结果大小: 1291208 字节
+2025-08-20 13:15:51,681 INFO root 开始并行上传高亮图片和语音到COS...
+2025-08-20 13:15:51,682 INFO qcloud_cos.cos_client generate built-in connection pool success. maxsize=10,10
+2025-08-20 13:15:51,682 INFO qcloud_cos.cos_client bound built-in connection pool when new client. maxsize=10,10
+2025-08-20 13:15:51,682 INFO qcloud_cos.cos_client bound built-in connection pool when new client. maxsize=10,10
+2025-08-20 13:15:51,682 INFO qcloud_cos.cos_client put object, url=:https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/highlighted_947435a0-287d-4c60-abfa-7c72c6c25fa3.png ,headers=:{'x-cos-storage-class': 'MAZ_STANDARD', 'Content-Type': 'application/octet-stream'}
+2025-08-20 13:15:51,684 INFO qcloud_cos.cos_client put object, url=:https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/summary_947435a0-287d-4c60-abfa-7c72c6c25fa3.mp3 ,headers=:{'x-cos-storage-class': 'MAZ_STANDARD', 'Content-Type': 'application/octet-stream'}
+2025-08-20 13:15:51,823 INFO root 图片已上传: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/highlighted_947435a0-287d-4c60-abfa-7c72c6c25fa3.png
+2025-08-20 13:15:51,823 INFO root 语音已上传: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/summary_947435a0-287d-4c60-abfa-7c72c6c25fa3.mp3
+2025-08-20 13:15:51,823 INFO root 处理完成，返回结果。
+2025-08-21 01:46:45,750 INFO root 开始处理图片: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA
+2025-08-21 01:46:45,782 INFO root 调用视觉理解API分析图片错误...
+2025-08-21 01:46:45,782 INFO root 开始调用视觉理解API分析图片: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA
+2025-08-21 01:46:47,775 INFO httpx HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-21 01:46:47,776 INFO root 视觉理解API返回内容: ```json
+{
+  "errors": [
+    "27 + 16 - 15 = 28",
+    "14 + 15 - 11 = 40"
+  ],
+  "summary": "小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！"
+}
+```
+2025-08-21 01:46:47,776 INFO root 清理后的返回内容: {
+  "errors": [
+    "27 + 16 - 15 = 28",
+    "14 + 15 - 11 = 40"
+  ],
+  "summary": "小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！"
+}
+2025-08-21 01:46:47,776 INFO root 成功解析视觉理解API返回结果: {'errors': ['27 + 16 - 15 = 28', '14 + 15 - 11 = 40'], 'summary': '小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！'}
+2025-08-21 01:46:47,776 INFO root 视觉理解API返回检查结果: 2
+2025-08-21 01:46:47,808 INFO root 下载原始图片字节...
+2025-08-21 01:46:47,867 INFO httpx HTTP Request: GET https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA "HTTP/1.1 200 OK"
+2025-08-21 01:46:47,874 INFO root 并行调用OCR和TTS服务...
+2025-08-21 01:46:47,875 INFO root 开始下载图片进行OCR处理: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA
+2025-08-21 01:46:47,875 INFO root 开始生成TTS音频，文本内容: 小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！
+2025-08-21 01:46:47,910 INFO httpx HTTP Request: GET https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA "HTTP/1.1 200 OK"
+2025-08-21 01:46:47,916 INFO root 图片下载完成，大小: 263785 字节
+2025-08-21 01:46:47,916 INFO root 开始调用TextIn OCR服务...
+2025-08-21 01:46:49,849 INFO httpx HTTP Request: POST https://api.textin.com/ai/service/v1/pdf_to_markdown?pdf_pwd=&dpi=144&page_start=0&page_count=1000&apply_document_tree=0&markdown_details=1&page_details=0&table_flavor=md&get_image=none&parse_mode=scan "HTTP/1.1 200 OK"
+2025-08-21 01:46:49,850 INFO root OCR服务响应状态码: 200
+2025-08-21 01:46:49,850 INFO root 提取的OCR结果数: 24
+2025-08-21 01:46:49,850 INFO root OCR结果详情: [
+  {
+    "text": "$49-33+26=$",
+    "position": [
+      198,
+      200,
+      993,
+      178,
+      996,
+      272,
+      202,
+      286
+    ]
+  },
+  {
+    "text": "$28-11+16=33$",
+    "position": [
+      198,
+      200,
+      993,
+      178,
+      996,
+      272,
+      202,
+      286
+    ]
+  },
+  {
+    "text": "$45-34+18=29$",
+    "position": [
+      151,
+      257,
+      992,
+      257,
+      997,
+      400,
+      151,
+      400
+    ]
+  },
+  {
+    "text": "$28+15-11=32$",
+    "position": [
+      151,
+      257,
+      992,
+      257,
+      997,
+      400,
+      151,
+      400
+    ]
+  },
+  {
+    "text": "$35-22+17=30$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$7+13-12=2$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$34-1+15=$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$20+18=$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$50-31+6=35$",
+    "position": [
+      190,
+      633,
+      996,
+      633,
+      996,
+      735,
+      190,
+      735
+    ]
+  },
+  {
+    "text": "$29+16-11=30$",
+    "position": [
+      190,
+      633,
+      996,
+      633,
+      996,
+      735,
+      190,
+      735
+    ]
+  },
+  {
+    "text": "$14+15-11=40$",
+    "position": [
+      171,
+      742,
+      997,
+      742,
+      997,
+      823,
+      171,
+      823
+    ]
+  },
+  {
+    "text": "$8+11-15=2$",
+    "position": [
+      171,
+      742,
+      997,
+      742,
+      997,
+      823,
+      171,
+      823
+    ]
+  },
+  {
+    "text": "$15+13-0=$",
+    "position": [
+      172,
+      816,
+      999,
+      816,
+      999,
+      911,
+      172,
+      911
+    ]
+  },
+  {
+    "text": "$9-15+11=33$",
+    "position": [
+      172,
+      816,
+      999,
+      816,
+      999,
+      911,
+      172,
+      911
+    ]
+  },
+  {
+    "text": "$33-0+8=$",
+    "position": [
+      193,
+      906,
+      1001,
+      906,
+      1001,
+      997,
+      193,
+      997
+    ]
+  },
+  {
+    "text": "$27+16-15=29$",
+    "position": [
+      193,
+      906,
+      1001,
+      906,
+      1001,
+      997,
+      193,
+      997
+    ]
+  },
+  {
+    "text": "$46-23+11=0$",
+    "position": [
+      229,
+      1063,
+      1006,
+      1063,
+      1006,
+      1155,
+      229,
+      1155
+    ]
+  },
+  {
+    "text": "$26+15-11=30$",
+    "position": [
+      229,
+      1063,
+      1006,
+      1063,
+      1006,
+      1155,
+      229,
+      1155
+    ]
+  },
+  {
+    "text": "$46-33+22=35$",
+    "position": [
+      176,
+      1159,
+      1009,
+      1159,
+      1009,
+      1251,
+      176,
+      1251
+    ]
+  },
+  {
+    "text": "$49-13+13=49$",
+    "position": [
+      176,
+      1159,
+      1009,
+      1159,
+      1009,
+      1251,
+      176,
+      1251
+    ]
+  },
+  {
+    "text": "$45-41+10=10$",
+    "position": [
+      189,
+      1249,
+      1013,
+      1263,
+      1010,
+      1346,
+      189,
+      1342
+    ]
+  },
+  {
+    "text": "$48-18+12=4$",
+    "position": [
+      189,
+      1249,
+      1013,
+      1263,
+      1010,
+      1346,
+      189,
+      1342
+    ]
+  },
+  {
+    "text": "$34-1+1=$",
+    "position": [
+      182,
+      1345,
+      1013,
+      1356,
+      1011,
+      1445,
+      179,
+      1435
+    ]
+  },
+  {
+    "text": "$27-13+12=30$",
+    "position": [
+      182,
+      1345,
+      1013,
+      1356,
+      1011,
+      1445,
+      179,
+      1435
+    ]
+  }
+]
+2025-08-21 01:46:50,686 INFO httpx HTTP Request: POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation "HTTP/1.1 200 OK"
+2025-08-21 01:46:50,686 INFO root TTS服务响应状态码: 200
+2025-08-21 01:46:50,687 INFO root TTS音频生成完成
+2025-08-21 01:46:50,687 INFO root OCR识别结果数: 24
+2025-08-21 01:46:50,687 INFO root TTS语音生成完成。
+2025-08-21 01:46:50,687 INFO root 开始模糊匹配错误算式与OCR结果...
+2025-08-21 01:46:50,694 INFO root 比较: '27161528' vs '493326' = 40.0%
+2025-08-21 01:46:50,694 INFO root 比较: '27161528' vs '28111633' = 50.0%
+2025-08-21 01:46:50,694 INFO root 比较: '27161528' vs '45341829' = 36.36363636363637%
+2025-08-21 01:46:50,694 INFO root 比较: '27161528' vs '28151132' = 53.333333333333336%
+2025-08-21 01:46:50,694 INFO root 比较: '27161528' vs '35221730' = 40.0%
+2025-08-21 01:46:50,694 INFO root 比较: '27161528' vs '713122' = 66.66666666666667%
+2025-08-21 01:46:50,694 INFO root 比较: '27161528' vs '34115' = 60.0%
+2025-08-21 01:46:50,694 INFO root 比较: '27161528' vs '2018' = 66.66666666666667%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '5031635' = 46.15384615384615%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '29161130' = 61.53846153846154%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '14151140' = 50.0%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '811152' = 66.66666666666667%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '15130' = 44.44444444444444%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '9151133' = 36.36363636363637%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '3308' = 40.0%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '27161529' = 93.33333333333333%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '4623110' = 50.0%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '26151130' = 66.66666666666667%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '46332235' = 36.36363636363637%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '49131349' = 30.76923076923077%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '45411010' = 33.333333333333336%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '4818124' = 46.15384615384615%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '3411' = 50.0%
+2025-08-21 01:46:50,695 INFO root 比较: '27161528' vs '27131230' = 71.42857142857143%
+2025-08-21 01:46:50,695 INFO root 模糊匹配成功: '27 + 16 - 15 = 28' -> '$27+16-15=29$' (相似度: 93.33333333333333%)
+2025-08-21 01:46:50,695 INFO root 比较: '14151140' vs '493326' = 25.0%
+2025-08-21 01:46:50,695 INFO root 比较: '14151140' vs '28111633' = 46.15384615384615%
+2025-08-21 01:46:50,695 INFO root 比较: '14151140' vs '45341829' = 50.0%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '28151132' = 57.14285714285714%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '35221730' = 46.15384615384615%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '713122' = 44.44444444444444%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '34115' = 66.66666666666667%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '2018' = 40.0%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '5031635' = 36.36363636363637%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '29161130' = 57.14285714285714%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '14151140' = 100.0%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '811152' = 60.0%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '15130' = 66.66666666666667%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '9151133' = 61.53846153846154%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '3308' = 40.0%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '27161529' = 50.0%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '4623110' = 57.14285714285714%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '26151130' = 71.42857142857143%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '46332235' = 33.333333333333336%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '49131349' = 53.333333333333336%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '45411010' = 71.42857142857143%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '4818124' = 57.14285714285714%
+2025-08-21 01:46:50,696 INFO root 比较: '14151140' vs '3411' = 75.0%
+2025-08-21 01:46:50,697 INFO root 比较: '14151140' vs '27131230' = 50.0%
+2025-08-21 01:46:50,697 INFO root 模糊匹配成功: '14 + 15 - 11 = 40' -> '$14+15-11=40$' (相似度: 100.0%)
+2025-08-21 01:46:50,697 INFO root 成功定位错误算式数: 2
+2025-08-21 01:46:50,697 INFO root 高亮显示错误位置数: 2
+2025-08-21 01:46:50,697 INFO root 开始处理图片高亮，错误位置数: 2
+2025-08-21 01:46:50,720 INFO root 绘制第1个错误高亮区域: [193, 906, 1001, 906, 1001, 997, 193, 997]
+2025-08-21 01:46:50,720 INFO root 绘制第2个错误高亮区域: [171, 742, 997, 742, 997, 823, 171, 823]
+2025-08-21 01:46:51,135 INFO root 图片高亮处理完成，结果大小: 1291208 字节
+2025-08-21 01:46:51,135 INFO root 开始并行上传高亮图片和语音到COS...
+2025-08-21 01:46:51,135 INFO qcloud_cos.cos_client bound built-in connection pool when new client. maxsize=10,10
+2025-08-21 01:46:51,136 INFO qcloud_cos.cos_client bound built-in connection pool when new client. maxsize=10,10
+2025-08-21 01:46:51,136 INFO qcloud_cos.cos_client put object, url=:https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/highlighted_c7d87bc5-6ed1-47e9-ac3b-680efae75b3b.png ,headers=:{'x-cos-storage-class': 'MAZ_STANDARD', 'Content-Type': 'application/octet-stream'}
+2025-08-21 01:46:51,136 INFO qcloud_cos.cos_client put object, url=:https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/summary_c7d87bc5-6ed1-47e9-ac3b-680efae75b3b.mp3 ,headers=:{'x-cos-storage-class': 'MAZ_STANDARD', 'Content-Type': 'application/octet-stream'}
+2025-08-21 01:46:51,244 INFO root 图片已上传: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/highlighted_c7d87bc5-6ed1-47e9-ac3b-680efae75b3b.png
+2025-08-21 01:46:51,244 INFO root 语音已上传: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/summary_c7d87bc5-6ed1-47e9-ac3b-680efae75b3b.mp3
+2025-08-21 01:46:51,244 INFO root 处理完成，返回结果。
+2025-08-21 02:05:11,992 INFO root 开始处理图片: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA
+2025-08-21 02:05:12,077 INFO root 调用视觉理解API分析图片错误...
+2025-08-21 02:05:12,077 INFO root 开始调用视觉理解API分析图片: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA
+2025-08-21 02:05:14,244 INFO httpx HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-21 02:05:14,252 INFO root 视觉理解API返回内容: ```json
+{
+  "errors": [
+    "27 + 16 - 15 = 28",
+    "14 + 15 - 11 = 40"
+  ],
+  "summary": "小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！"
+}
+```
+2025-08-21 02:05:14,252 INFO root 清理后的返回内容: {
+  "errors": [
+    "27 + 16 - 15 = 28",
+    "14 + 15 - 11 = 40"
+  ],
+  "summary": "小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！"
+}
+2025-08-21 02:05:14,252 INFO root 成功解析视觉理解API返回结果: {'errors': ['27 + 16 - 15 = 28', '14 + 15 - 11 = 40'], 'summary': '小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！'}
+2025-08-21 02:05:14,252 INFO root 视觉理解API返回检查结果: 2
+2025-08-21 02:05:14,285 INFO root 下载原始图片字节...
+2025-08-21 02:05:14,343 INFO httpx HTTP Request: GET https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA "HTTP/1.1 200 OK"
+2025-08-21 02:05:14,348 INFO root 并行调用OCR和TTS服务...
+2025-08-21 02:05:14,348 INFO root 开始下载图片进行OCR处理: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA
+2025-08-21 02:05:14,349 INFO root 开始生成TTS音频，文本内容: 小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！
+2025-08-21 02:05:14,391 INFO httpx HTTP Request: GET https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA "HTTP/1.1 200 OK"
+2025-08-21 02:05:14,396 INFO root 开始调用TextIn OCR服务...
+2025-08-21 02:05:16,285 INFO httpx HTTP Request: POST https://api.textin.com/ai/service/v1/pdf_to_markdown?pdf_pwd=&dpi=144&page_start=0&page_count=1000&apply_document_tree=0&markdown_details=1&page_details=0&table_flavor=md&get_image=none&parse_mode=scan "HTTP/1.1 200 OK"
+2025-08-21 02:05:16,286 INFO root OCR服务响应状态码: 200
+2025-08-21 02:05:16,286 INFO root 提取的OCR结果数: 24
+2025-08-21 02:05:16,287 INFO root OCR结果详情: [
+  {
+    "text": "$49-33+26=$",
+    "position": [
+      198,
+      200,
+      993,
+      178,
+      996,
+      272,
+      202,
+      286
+    ]
+  },
+  {
+    "text": "$28-11+16=33$",
+    "position": [
+      198,
+      200,
+      993,
+      178,
+      996,
+      272,
+      202,
+      286
+    ]
+  },
+  {
+    "text": "$45-34+18=29$",
+    "position": [
+      151,
+      257,
+      992,
+      257,
+      997,
+      400,
+      151,
+      400
+    ]
+  },
+  {
+    "text": "$28+15-11=32$",
+    "position": [
+      151,
+      257,
+      992,
+      257,
+      997,
+      400,
+      151,
+      400
+    ]
+  },
+  {
+    "text": "$35-22+17=30$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$7+13-12=2$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$34-1+15=$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$20+18=$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$50-31+6=35$",
+    "position": [
+      190,
+      633,
+      996,
+      633,
+      996,
+      735,
+      190,
+      735
+    ]
+  },
+  {
+    "text": "$29+16-11=30$",
+    "position": [
+      190,
+      633,
+      996,
+      633,
+      996,
+      735,
+      190,
+      735
+    ]
+  },
+  {
+    "text": "$14+15-11=40$",
+    "position": [
+      171,
+      742,
+      997,
+      742,
+      997,
+      823,
+      171,
+      823
+    ]
+  },
+  {
+    "text": "$8+11-15=2$",
+    "position": [
+      171,
+      742,
+      997,
+      742,
+      997,
+      823,
+      171,
+      823
+    ]
+  },
+  {
+    "text": "$15+13-0=$",
+    "position": [
+      172,
+      816,
+      999,
+      816,
+      999,
+      911,
+      172,
+      911
+    ]
+  },
+  {
+    "text": "$9-15+11=33$",
+    "position": [
+      172,
+      816,
+      999,
+      816,
+      999,
+      911,
+      172,
+      911
+    ]
+  },
+  {
+    "text": "$33-0+8=$",
+    "position": [
+      193,
+      906,
+      1001,
+      906,
+      1001,
+      997,
+      193,
+      997
+    ]
+  },
+  {
+    "text": "$27+16-15=29$",
+    "position": [
+      193,
+      906,
+      1001,
+      906,
+      1001,
+      997,
+      193,
+      997
+    ]
+  },
+  {
+    "text": "$46-23+11=0$",
+    "position": [
+      229,
+      1063,
+      1006,
+      1063,
+      1006,
+      1155,
+      229,
+      1155
+    ]
+  },
+  {
+    "text": "$26+15-11=30$",
+    "position": [
+      229,
+      1063,
+      1006,
+      1063,
+      1006,
+      1155,
+      229,
+      1155
+    ]
+  },
+  {
+    "text": "$46-33+22=35$",
+    "position": [
+      176,
+      1159,
+      1009,
+      1159,
+      1009,
+      1251,
+      176,
+      1251
+    ]
+  },
+  {
+    "text": "$49-13+13=49$",
+    "position": [
+      176,
+      1159,
+      1009,
+      1159,
+      1009,
+      1251,
+      176,
+      1251
+    ]
+  },
+  {
+    "text": "$45-41+10=10$",
+    "position": [
+      189,
+      1249,
+      1013,
+      1263,
+      1010,
+      1346,
+      189,
+      1342
+    ]
+  },
+  {
+    "text": "$48-18+12=4$",
+    "position": [
+      189,
+      1249,
+      1013,
+      1263,
+      1010,
+      1346,
+      189,
+      1342
+    ]
+  },
+  {
+    "text": "$34-1+1=$",
+    "position": [
+      182,
+      1345,
+      1013,
+      1356,
+      1011,
+      1445,
+      179,
+      1435
+    ]
+  },
+  {
+    "text": "$27-13+12=30$",
+    "position": [
+      182,
+      1345,
+      1013,
+      1356,
+      1011,
+      1445,
+      179,
+      1435
+    ]
+  }
+]
+2025-08-21 02:05:18,738 INFO httpx HTTP Request: POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation "HTTP/1.1 200 OK"
+2025-08-21 02:05:18,739 INFO root TTS服务响应状态码: 200
+2025-08-21 02:05:18,739 INFO root TTS音频生成完成
+2025-08-21 02:05:18,739 INFO root OCR识别结果数: 24
+2025-08-21 02:05:18,739 INFO root TTS语音生成完成。
+2025-08-21 02:05:18,739 INFO root 开始模糊匹配错误算式与OCR结果...
+2025-08-21 02:05:18,739 INFO root 比较: '27161528' vs '493326' = 40.0%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '28111633' = 50.0%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '45341829' = 36.36363636363637%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '28151132' = 53.333333333333336%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '35221730' = 40.0%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '713122' = 66.66666666666667%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '34115' = 60.0%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '2018' = 66.66666666666667%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '5031635' = 46.15384615384615%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '29161130' = 61.53846153846154%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '14151140' = 50.0%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '811152' = 66.66666666666667%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '15130' = 44.44444444444444%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '9151133' = 36.36363636363637%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '3308' = 40.0%
+2025-08-21 02:05:18,740 INFO root 比较: '27161528' vs '27161529' = 93.33333333333333%
+2025-08-21 02:05:18,741 INFO root 比较: '27161528' vs '4623110' = 50.0%
+2025-08-21 02:05:18,741 INFO root 比较: '27161528' vs '26151130' = 66.66666666666667%
+2025-08-21 02:05:18,741 INFO root 比较: '27161528' vs '46332235' = 36.36363636363637%
+2025-08-21 02:05:18,741 INFO root 比较: '27161528' vs '49131349' = 30.76923076923077%
+2025-08-21 02:05:18,741 INFO root 比较: '27161528' vs '45411010' = 33.333333333333336%
+2025-08-21 02:05:18,741 INFO root 比较: '27161528' vs '4818124' = 46.15384615384615%
+2025-08-21 02:05:18,741 INFO root 比较: '27161528' vs '3411' = 50.0%
+2025-08-21 02:05:18,741 INFO root 比较: '27161528' vs '27131230' = 71.42857142857143%
+2025-08-21 02:05:18,741 INFO root 模糊匹配成功: '27 + 16 - 15 = 28' -> '$27+16-15=29$' (相似度: 93.33333333333333%)
+2025-08-21 02:05:18,741 INFO root 比较: '14151140' vs '493326' = 25.0%
+2025-08-21 02:05:18,741 INFO root 比较: '14151140' vs '28111633' = 46.15384615384615%
+2025-08-21 02:05:18,741 INFO root 比较: '14151140' vs '45341829' = 50.0%
+2025-08-21 02:05:18,741 INFO root 比较: '14151140' vs '28151132' = 57.14285714285714%
+2025-08-21 02:05:18,741 INFO root 比较: '14151140' vs '35221730' = 46.15384615384615%
+2025-08-21 02:05:18,741 INFO root 比较: '14151140' vs '713122' = 44.44444444444444%
+2025-08-21 02:05:18,741 INFO root 比较: '14151140' vs '34115' = 66.66666666666667%
+2025-08-21 02:05:18,741 INFO root 比较: '14151140' vs '2018' = 40.0%
+2025-08-21 02:05:18,741 INFO root 比较: '14151140' vs '5031635' = 36.36363636363637%
+2025-08-21 02:05:18,741 INFO root 比较: '14151140' vs '29161130' = 57.14285714285714%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '14151140' = 100.0%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '811152' = 60.0%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '15130' = 66.66666666666667%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '9151133' = 61.53846153846154%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '3308' = 40.0%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '27161529' = 50.0%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '4623110' = 57.14285714285714%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '26151130' = 71.42857142857143%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '46332235' = 33.333333333333336%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '49131349' = 53.333333333333336%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '45411010' = 71.42857142857143%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '4818124' = 57.14285714285714%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '3411' = 75.0%
+2025-08-21 02:05:18,742 INFO root 比较: '14151140' vs '27131230' = 50.0%
+2025-08-21 02:05:18,742 INFO root 模糊匹配成功: '14 + 15 - 11 = 40' -> '$14+15-11=40$' (相似度: 100.0%)
+2025-08-21 02:05:18,742 INFO root 成功定位错误算式数: 2
+2025-08-21 02:05:18,742 INFO root 高亮显示错误位置数: 2
+2025-08-21 02:05:18,742 INFO root 开始处理图片高亮，错误位置数: 2
+2025-08-21 02:05:18,784 INFO root 绘制第1个错误高亮区域: [193, 906, 1001, 906, 1001, 997, 193, 997]
+2025-08-21 02:05:18,784 INFO root 绘制第2个错误高亮区域: [171, 742, 997, 742, 997, 823, 171, 823]
+2025-08-21 02:05:19,187 INFO root 图片高亮处理完成，结果大小: 1291208 字节
+2025-08-21 02:05:19,188 INFO root 开始并行上传高亮图片和语音到COS...
+2025-08-21 02:05:19,188 INFO qcloud_cos.cos_client generate built-in connection pool success. maxsize=10,10
+2025-08-21 02:05:19,188 INFO qcloud_cos.cos_client bound built-in connection pool when new client. maxsize=10,10
+2025-08-21 02:05:19,189 INFO qcloud_cos.cos_client bound built-in connection pool when new client. maxsize=10,10
+2025-08-21 02:05:19,189 INFO qcloud_cos.cos_client put object, url=:https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/highlighted_0c209933-2f0a-4025-be26-cc1ad7e41002.png ,headers=:{'x-cos-storage-class': 'MAZ_STANDARD', 'Content-Type': 'application/octet-stream'}
+2025-08-21 02:05:19,189 INFO qcloud_cos.cos_client put object, url=:https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/summary_0c209933-2f0a-4025-be26-cc1ad7e41002.mp3 ,headers=:{'x-cos-storage-class': 'MAZ_STANDARD', 'Content-Type': 'application/octet-stream'}
+2025-08-21 02:05:19,317 INFO root 图片已上传: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/highlighted_0c209933-2f0a-4025-be26-cc1ad7e41002.png
+2025-08-21 02:05:19,317 INFO root 语音已上传: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/summary_0c209933-2f0a-4025-be26-cc1ad7e41002.mp3
+2025-08-21 02:05:19,317 INFO root 处理完成，返回结果。
+2025-08-21 02:12:44,983 INFO root 开始处理图片: https://example.com/test.png
+2025-08-21 02:12:45,016 INFO root 调用视觉理解API分析图片错误...
+2025-08-21 02:12:45,016 INFO root 开始调用视觉理解API分析图片: https://example.com/test.png
+2025-08-21 02:12:46,886 INFO httpx HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-08-21 02:12:46,887 ERROR root 调用视觉理解API时出错: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-873494a4-34e2-9d42-ad8d-d9a3397e5670', 'request_id': '873494a4-34e2-9d42-ad8d-d9a3397e5670'}
+2025-08-21 02:12:46,894 ERROR root 错误详情: Traceback (most recent call last):
+  File "/data/home_work_math/main.py", line 140, in analyze_image_for_errors
+    response = await client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2589, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-873494a4-34e2-9d42-ad8d-d9a3397e5670', 'request_id': '873494a4-34e2-9d42-ad8d-d9a3397e5670'}
+
+2025-08-21 02:12:46,894 ERROR root 处理作业检查请求时发生未预期的错误: 500: 视觉理解服务调用失败: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-873494a4-34e2-9d42-ad8d-d9a3397e5670', 'request_id': '873494a4-34e2-9d42-ad8d-d9a3397e5670'}
+2025-08-21 02:12:46,895 ERROR root 错误详情: Traceback (most recent call last):
+  File "/data/home_work_math/main.py", line 140, in analyze_image_for_errors
+    response = await client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2589, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-873494a4-34e2-9d42-ad8d-d9a3397e5670', 'request_id': '873494a4-34e2-9d42-ad8d-d9a3397e5670'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/home_work_math/main.py", line 362, in check_homework_endpoint
+    vision_result = await analyze_image_for_errors(vision_client, image_url)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home_work_math/main.py", line 180, in analyze_image_for_errors
+    raise HTTPException(status_code=500, detail=f"视觉理解服务调用失败: {str(e)}")
+fastapi.exceptions.HTTPException: 500: 视觉理解服务调用失败: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-873494a4-34e2-9d42-ad8d-d9a3397e5670', 'request_id': '873494a4-34e2-9d42-ad8d-d9a3397e5670'}
+
+2025-08-21 02:14:19,089 INFO root 开始处理图片: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA
+2025-08-21 02:14:19,176 INFO root 调用视觉理解API分析图片错误...
+2025-08-21 02:14:19,176 INFO root 开始调用视觉理解API分析图片: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA
+2025-08-21 02:14:21,714 INFO httpx HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-21 02:14:21,722 INFO root 视觉理解API返回内容: ```json
+{
+  "errors": [
+    "27 + 16 - 15 = 28",
+    "14 + 15 - 11 = 40"
+  ],
+  "summary": "小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！"
+}
+```
+2025-08-21 02:14:21,722 INFO root 清理后的返回内容: {
+  "errors": [
+    "27 + 16 - 15 = 28",
+    "14 + 15 - 11 = 40"
+  ],
+  "summary": "小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！"
+}
+2025-08-21 02:14:21,723 INFO root 成功解析视觉理解API返回结果: {'errors': ['27 + 16 - 15 = 28', '14 + 15 - 11 = 40'], 'summary': '小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！'}
+2025-08-21 02:14:21,723 INFO root 视觉理解API返回检查结果: 2
+2025-08-21 02:14:21,755 INFO root 下载原始图片字节...
+2025-08-21 02:14:21,831 INFO httpx HTTP Request: GET https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA "HTTP/1.1 200 OK"
+2025-08-21 02:14:21,838 INFO root 并行调用OCR和TTS服务...
+2025-08-21 02:14:21,838 INFO root 开始下载图片进行OCR处理: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA
+2025-08-21 02:14:21,839 INFO root 开始生成TTS音频，文本内容: 小朋友，你在计算时犯了小错误哦！记得仔细检查每一步，加油！
+2025-08-21 02:14:21,873 INFO httpx HTTP Request: GET https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDJ7OWCMmnqJnD_ga07Xu0nMIVtuGPi1g75XvOL12cWPLKHxzydZDx01DDM1MWzIGV&q-sign-time=1755740770;1755744370&q-key-time=1755740770;1755744370&q-header-list=host&q-url-param-list=&q-signature=58d5ff873c770c3f1c66e3b72848ef7c2045bc72&x-cos-security-token=CpRuYb0sgFYMAkYN2tUiU5NjcNxLFDua8f7ee380cf4851cc18575275536c8342w7d7vkHfdxumIkqUW7sc3GmYh5-eSuPv2jN1orUM-QBh0IxrHgi-4t6TKFRzOnJhj8MbnXOYJzxuILi92rhSAXjvD98DR-_1mg8LYVoLwKxInF7HBlUKrCaqSAuNi5TwmIRjjlhGhTjPw5Ka1w6CslUQaBH_Trz9jJpBCenU-JX2EzZJVtfKlRec6Z9W4ub0RnDSzE_ufo1OblzSiWgbBVS62PTfrw7Zc3W1T3NZOPNQ-6fQ-yZGjeA0y8vNu3Jqoaj9Q5nxl0fw3gZmI74dPA "HTTP/1.1 200 OK"
+2025-08-21 02:14:21,876 INFO root 开始调用TextIn OCR服务...
+2025-08-21 02:14:24,182 INFO httpx HTTP Request: POST https://api.textin.com/ai/service/v1/pdf_to_markdown?pdf_pwd=&dpi=144&page_start=0&page_count=1000&apply_document_tree=0&markdown_details=1&page_details=0&table_flavor=md&get_image=none&parse_mode=scan "HTTP/1.1 200 OK"
+2025-08-21 02:14:24,183 INFO root OCR服务响应状态码: 200
+2025-08-21 02:14:24,183 INFO root 提取的OCR结果数: 24
+2025-08-21 02:14:24,184 INFO root OCR结果详情: [
+  {
+    "text": "$49-33+26=$",
+    "position": [
+      198,
+      200,
+      993,
+      178,
+      996,
+      272,
+      202,
+      286
+    ]
+  },
+  {
+    "text": "$28-11+16=33$",
+    "position": [
+      198,
+      200,
+      993,
+      178,
+      996,
+      272,
+      202,
+      286
+    ]
+  },
+  {
+    "text": "$45-34+18=29$",
+    "position": [
+      151,
+      257,
+      992,
+      257,
+      997,
+      400,
+      151,
+      400
+    ]
+  },
+  {
+    "text": "$28+15-11=32$",
+    "position": [
+      151,
+      257,
+      992,
+      257,
+      997,
+      400,
+      151,
+      400
+    ]
+  },
+  {
+    "text": "$35-22+17=30$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$7+13-12=2$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$34-1+15=$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$20+18=$",
+    "position": [
+      161,
+      387,
+      993,
+      387,
+      995,
+      574,
+      165,
+      588
+    ]
+  },
+  {
+    "text": "$50-31+6=35$",
+    "position": [
+      190,
+      633,
+      996,
+      633,
+      996,
+      735,
+      190,
+      735
+    ]
+  },
+  {
+    "text": "$29+16-11=30$",
+    "position": [
+      190,
+      633,
+      996,
+      633,
+      996,
+      735,
+      190,
+      735
+    ]
+  },
+  {
+    "text": "$14+15-11=40$",
+    "position": [
+      171,
+      742,
+      997,
+      742,
+      997,
+      823,
+      171,
+      823
+    ]
+  },
+  {
+    "text": "$8+11-15=2$",
+    "position": [
+      171,
+      742,
+      997,
+      742,
+      997,
+      823,
+      171,
+      823
+    ]
+  },
+  {
+    "text": "$15+13-0=$",
+    "position": [
+      172,
+      816,
+      999,
+      816,
+      999,
+      911,
+      172,
+      911
+    ]
+  },
+  {
+    "text": "$9-15+11=33$",
+    "position": [
+      172,
+      816,
+      999,
+      816,
+      999,
+      911,
+      172,
+      911
+    ]
+  },
+  {
+    "text": "$33-0+8=$",
+    "position": [
+      193,
+      906,
+      1001,
+      906,
+      1001,
+      997,
+      193,
+      997
+    ]
+  },
+  {
+    "text": "$27+16-15=29$",
+    "position": [
+      193,
+      906,
+      1001,
+      906,
+      1001,
+      997,
+      193,
+      997
+    ]
+  },
+  {
+    "text": "$46-23+11=0$",
+    "position": [
+      229,
+      1063,
+      1006,
+      1063,
+      1006,
+      1155,
+      229,
+      1155
+    ]
+  },
+  {
+    "text": "$26+15-11=30$",
+    "position": [
+      229,
+      1063,
+      1006,
+      1063,
+      1006,
+      1155,
+      229,
+      1155
+    ]
+  },
+  {
+    "text": "$46-33+22=35$",
+    "position": [
+      176,
+      1159,
+      1009,
+      1159,
+      1009,
+      1251,
+      176,
+      1251
+    ]
+  },
+  {
+    "text": "$49-13+13=49$",
+    "position": [
+      176,
+      1159,
+      1009,
+      1159,
+      1009,
+      1251,
+      176,
+      1251
+    ]
+  },
+  {
+    "text": "$45-41+10=10$",
+    "position": [
+      189,
+      1249,
+      1013,
+      1263,
+      1010,
+      1346,
+      189,
+      1342
+    ]
+  },
+  {
+    "text": "$48-18+12=4$",
+    "position": [
+      189,
+      1249,
+      1013,
+      1263,
+      1010,
+      1346,
+      189,
+      1342
+    ]
+  },
+  {
+    "text": "$34-1+1=$",
+    "position": [
+      182,
+      1345,
+      1013,
+      1356,
+      1011,
+      1445,
+      179,
+      1435
+    ]
+  },
+  {
+    "text": "$27-13+12=30$",
+    "position": [
+      182,
+      1345,
+      1013,
+      1356,
+      1011,
+      1445,
+      179,
+      1435
+    ]
+  }
+]
+2025-08-21 02:14:24,493 INFO httpx HTTP Request: POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation "HTTP/1.1 200 OK"
+2025-08-21 02:14:24,494 INFO root TTS服务响应状态码: 200
+2025-08-21 02:14:24,494 INFO root TTS音频生成完成
+2025-08-21 02:14:24,494 INFO root OCR识别结果数: 24
+2025-08-21 02:14:24,494 INFO root TTS语音生成完成。
+2025-08-21 02:14:24,494 INFO root 开始模糊匹配错误算式与OCR结果...
+2025-08-21 02:14:24,497 INFO root 比较: '27161528' vs '493326' = 40.0%
+2025-08-21 02:14:24,497 INFO root 比较: '27161528' vs '28111633' = 50.0%
+2025-08-21 02:14:24,497 INFO root 比较: '27161528' vs '45341829' = 36.36363636363637%
+2025-08-21 02:14:24,497 INFO root 比较: '27161528' vs '28151132' = 53.333333333333336%
+2025-08-21 02:14:24,497 INFO root 比较: '27161528' vs '35221730' = 40.0%
+2025-08-21 02:14:24,497 INFO root 比较: '27161528' vs '713122' = 66.66666666666667%
+2025-08-21 02:14:24,498 INFO root 比较: '27161528' vs '34115' = 60.0%
+2025-08-21 02:14:24,498 INFO root 比较: '27161528' vs '2018' = 66.66666666666667%
+2025-08-21 02:14:24,498 INFO root 比较: '27161528' vs '5031635' = 46.15384615384615%
+2025-08-21 02:14:24,498 INFO root 比较: '27161528' vs '29161130' = 61.53846153846154%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '14151140' = 50.0%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '811152' = 66.66666666666667%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '15130' = 44.44444444444444%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '9151133' = 36.36363636363637%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '3308' = 40.0%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '27161529' = 93.33333333333333%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '4623110' = 50.0%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '26151130' = 66.66666666666667%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '46332235' = 36.36363636363637%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '49131349' = 30.76923076923077%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '45411010' = 33.333333333333336%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '4818124' = 46.15384615384615%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '3411' = 50.0%
+2025-08-21 02:14:24,499 INFO root 比较: '27161528' vs '27131230' = 71.42857142857143%
+2025-08-21 02:14:24,499 INFO root 模糊匹配成功: '27 + 16 - 15 = 28' -> '$27+16-15=29$' (相似度: 93.33333333333333%)
+2025-08-21 02:14:24,499 INFO root 比较: '14151140' vs '493326' = 25.0%
+2025-08-21 02:14:24,499 INFO root 比较: '14151140' vs '28111633' = 46.15384615384615%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '45341829' = 50.0%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '28151132' = 57.14285714285714%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '35221730' = 46.15384615384615%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '713122' = 44.44444444444444%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '34115' = 66.66666666666667%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '2018' = 40.0%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '5031635' = 36.36363636363637%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '29161130' = 57.14285714285714%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '14151140' = 100.0%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '811152' = 60.0%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '15130' = 66.66666666666667%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '9151133' = 61.53846153846154%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '3308' = 40.0%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '27161529' = 50.0%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '4623110' = 57.14285714285714%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '26151130' = 71.42857142857143%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '46332235' = 33.333333333333336%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '49131349' = 53.333333333333336%
+2025-08-21 02:14:24,500 INFO root 比较: '14151140' vs '45411010' = 71.42857142857143%
+2025-08-21 02:14:24,501 INFO root 比较: '14151140' vs '4818124' = 57.14285714285714%
+2025-08-21 02:14:24,501 INFO root 比较: '14151140' vs '3411' = 75.0%
+2025-08-21 02:14:24,501 INFO root 比较: '14151140' vs '27131230' = 50.0%
+2025-08-21 02:14:24,501 INFO root 模糊匹配成功: '14 + 15 - 11 = 40' -> '$14+15-11=40$' (相似度: 100.0%)
+2025-08-21 02:14:24,501 INFO root 成功定位错误算式数: 2
+2025-08-21 02:14:24,501 INFO root 高亮显示错误位置数: 2
+2025-08-21 02:14:24,501 INFO root 开始处理图片高亮，错误位置数: 2
+2025-08-21 02:14:24,560 INFO root 绘制第1个错误高亮区域: [193, 906, 1001, 906, 1001, 997, 193, 997]
+2025-08-21 02:14:24,561 INFO root 绘制第2个错误高亮区域: [171, 742, 997, 742, 997, 823, 171, 823]
+2025-08-21 02:14:24,974 INFO root 图片高亮处理完成，结果大小: 1291208 字节
+2025-08-21 02:14:24,974 INFO root 开始并行上传高亮图片和语音到COS...
+2025-08-21 02:14:24,975 INFO qcloud_cos.cos_client generate built-in connection pool success. maxsize=10,10
+2025-08-21 02:14:24,975 INFO qcloud_cos.cos_client bound built-in connection pool when new client. maxsize=10,10
+2025-08-21 02:14:24,975 INFO qcloud_cos.cos_client bound built-in connection pool when new client. maxsize=10,10
+2025-08-21 02:14:24,975 INFO qcloud_cos.cos_client put object, url=:https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/highlighted_7c5f49af-7f61-404d-9097-42227953218c.png ,headers=:{'x-cos-storage-class': 'MAZ_STANDARD', 'Content-Type': 'application/octet-stream'}
+2025-08-21 02:14:24,976 INFO qcloud_cos.cos_client put object, url=:https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/summary_7c5f49af-7f61-404d-9097-42227953218c.mp3 ,headers=:{'x-cos-storage-class': 'MAZ_STANDARD', 'Content-Type': 'application/octet-stream'}
+2025-08-21 02:14:25,100 INFO root 图片已上传: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/highlighted_7c5f49af-7f61-404d-9097-42227953218c.png
+2025-08-21 02:14:25,100 INFO root 语音已上传: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/homework/summary_7c5f49af-7f61-404d-9097-42227953218c.mp3
+2025-08-21 02:14:25,100 INFO root 处理完成，返回结果。
+2025-08-21 06:01:35,167 INFO root 开始处理图片: https://example.com/test.jpg
+2025-08-21 06:01:35,289 INFO root 调用视觉理解API分析图片错误...
+2025-08-21 06:01:35,289 INFO root 开始调用视觉理解API分析图片: https://example.com/test.jpg
+2025-08-21 06:01:37,116 INFO httpx HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-08-21 06:01:37,117 ERROR root 调用视觉理解API时出错: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-5e0ce445-54ec-9577-86c7-38806790fb74', 'request_id': '5e0ce445-54ec-9577-86c7-38806790fb74'}
+2025-08-21 06:01:37,123 ERROR root 错误详情: Traceback (most recent call last):
+  File "/data/home_work_math/main.py", line 140, in analyze_image_for_errors
+    response = await client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2589, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-5e0ce445-54ec-9577-86c7-38806790fb74', 'request_id': '5e0ce445-54ec-9577-86c7-38806790fb74'}
+
+2025-08-21 06:01:37,123 ERROR root 处理作业检查请求时发生未预期的错误: 500: 视觉理解服务调用失败: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-5e0ce445-54ec-9577-86c7-38806790fb74', 'request_id': '5e0ce445-54ec-9577-86c7-38806790fb74'}
+2025-08-21 06:01:37,124 ERROR root 错误详情: Traceback (most recent call last):
+  File "/data/home_work_math/main.py", line 140, in analyze_image_for_errors
+    response = await client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2589, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-5e0ce445-54ec-9577-86c7-38806790fb74', 'request_id': '5e0ce445-54ec-9577-86c7-38806790fb74'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/home_work_math/main.py", line 362, in check_homework_endpoint
+    vision_result = await analyze_image_for_errors(vision_client, image_url)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home_work_math/main.py", line 180, in analyze_image_for_errors
+    raise HTTPException(status_code=500, detail=f"视觉理解服务调用失败: {str(e)}")
+fastapi.exceptions.HTTPException: 500: 视觉理解服务调用失败: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-5e0ce445-54ec-9577-86c7-38806790fb74', 'request_id': '5e0ce445-54ec-9577-86c7-38806790fb74'}
+

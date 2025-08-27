@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+requests
+openai
+pillow
+python-dotenv
+httpx
+rapidfuzz
+

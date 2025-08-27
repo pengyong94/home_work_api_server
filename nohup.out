@@ -1,0 +1,94 @@
+INFO:     Started server process [68]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8009 (Press CTRL+C to quit)
+INFO:root:开始处理图片: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDFAF9FCjfVL0_pylrC-1y_vVyDNt3w21klDuHUnEAaK4Y8p1xIgTpJRCP608l4BkU&q-sign-time=1755672554;1755676154&q-key-time=1755672554;1755676154&q-header-list=host&q-url-param-list=&q-signature=0b077dc4a3a1c7b7cf846a294f6c12d5fc8afc52&x-cos-security-token=EvBy2Dt4coAMZ2pFcLPvaHOqsUxVTr3a7ca49bc24f647f5ab7333b06629e4595NtmBnQXo_b31z4iIHSOWeXWamUO8cw5WOE-uaQr0captXhdP-GExUxfaIwxtrwrgOCp5J3GDjatvVL4yWCpT4InNLIRvZhqvBtko4ZfJfcjHSn5ta_X3jiB4IoaVrtAYdbHNmn965KbyazeDswrOMCKlCp_Uhx8xgFFyBoG6RIp_5XuA8_hTMAtqN-V29EuFszW66fMFu0b6rCbprQFImN97XE9X3ZDUZZbmrDj9_7Xx8Z_OnA1BzagKsxY2Q6x1MqohRoz-qv_TsoJa_i5Lag
+INFO:root:调用视觉理解API分析图片错误...
+INFO:root:开始调用视觉理解API分析图片: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDFAF9FCjfVL0_pylrC-1y_vVyDNt3w21klDuHUnEAaK4Y8p1xIgTpJRCP608l4BkU&q-sign-time=1755672554;1755676154&q-key-time=1755672554;1755676154&q-header-list=host&q-url-param-list=&q-signature=0b077dc4a3a1c7b7cf846a294f6c12d5fc8afc52&x-cos-security-token=EvBy2Dt4coAMZ2pFcLPvaHOqsUxVTr3a7ca49bc24f647f5ab7333b06629e4595NtmBnQXo_b31z4iIHSOWeXWamUO8cw5WOE-uaQr0captXhdP-GExUxfaIwxtrwrgOCp5J3GDjatvVL4yWCpT4InNLIRvZhqvBtko4ZfJfcjHSn5ta_X3jiB4IoaVrtAYdbHNmn965KbyazeDswrOMCKlCp_Uhx8xgFFyBoG6RIp_5XuA8_hTMAtqN-V29EuFszW66fMFu0b6rCbprQFImN97XE9X3ZDUZZbmrDj9_7Xx8Z_OnA1BzagKsxY2Q6x1MqohRoz-qv_TsoJa_i5Lag
+INFO:httpx:HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 400 Bad Request"
+ERROR:root:调用视觉理解API时出错: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-e4e07909-5745-93f2-98f1-f3611b1ab5e8', 'request_id': 'e4e07909-5745-93f2-98f1-f3611b1ab5e8'}
+ERROR:root:错误详情: Traceback (most recent call last):
+  File "/data/home_work_math/main.py", line 123, in analyze_image_for_errors
+    response = await client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2589, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-e4e07909-5745-93f2-98f1-f3611b1ab5e8', 'request_id': 'e4e07909-5745-93f2-98f1-f3611b1ab5e8'}
+
+ERROR:root:处理作业检查请求时发生未预期的错误: 500: 视觉理解服务调用失败: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-e4e07909-5745-93f2-98f1-f3611b1ab5e8', 'request_id': 'e4e07909-5745-93f2-98f1-f3611b1ab5e8'}
+ERROR:root:错误详情: Traceback (most recent call last):
+  File "/data/home_work_math/main.py", line 123, in analyze_image_for_errors
+    response = await client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2589, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-e4e07909-5745-93f2-98f1-f3611b1ab5e8', 'request_id': 'e4e07909-5745-93f2-98f1-f3611b1ab5e8'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/home_work_math/main.py", line 322, in check_homework_endpoint
+    vision_result = await analyze_image_for_errors(vision_client, image_url)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home_work_math/main.py", line 163, in analyze_image_for_errors
+    raise HTTPException(status_code=500, detail=f"视觉理解服务调用失败: {str(e)}")
+fastapi.exceptions.HTTPException: 500: 视觉理解服务调用失败: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-e4e07909-5745-93f2-98f1-f3611b1ab5e8', 'request_id': 'e4e07909-5745-93f2-98f1-f3611b1ab5e8'}
+
+INFO:     127.0.0.1:43166 - "POST /check-homework HTTP/1.1" 500 Internal Server Error
+INFO:root:开始处理图片: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDFAF9FCjfVL0_pylrC-1y_vVyDNt3w21klDuHUnEAaK4Y8p1xIgTpJRCP608l4BkU&q-sign-time=1755672554;1755676154&q-key-time=1755672554;1755676154&q-header-list=host&q-url-param-list=&q-signature=0b077dc4a3a1c7b7cf846a294f6c12d5fc8afc52&x-cos-security-token=EvBy2Dt4coAMZ2pFcLPvaHOqsUxVTr3a7ca49bc24f647f5ab7333b06629e4595NtmBnQXo_b31z4iIHSOWeXWamUO8cw5WOE-uaQr0captXhdP-GExUxfaIwxtrwrgOCp5J3GDjatvVL4yWCpT4InNLIRvZhqvBtko4ZfJfcjHSn5ta_X3jiB4IoaVrtAYdbHNmn965KbyazeDswrOMCKlCp_Uhx8xgFFyBoG6RIp_5XuA8_hTMAtqN-V29EuFszW66fMFu0b6rCbprQFImN97XE9X3ZDUZZbmrDj9_7Xx8Z_OnA1BzagKsxY2Q6x1MqohRoz-qv_TsoJa_i5Lag
+INFO:root:调用视觉理解API分析图片错误...
+INFO:root:开始调用视觉理解API分析图片: https://pingtou-1315462893.cos.ap-guangzhou.myqcloud.com/cb8a2a62a81bcae6969e581eaee1a9fe.jpg?q-sign-algorithm=sha1&q-ak=AKIDFAF9FCjfVL0_pylrC-1y_vVyDNt3w21klDuHUnEAaK4Y8p1xIgTpJRCP608l4BkU&q-sign-time=1755672554;1755676154&q-key-time=1755672554;1755676154&q-header-list=host&q-url-param-list=&q-signature=0b077dc4a3a1c7b7cf846a294f6c12d5fc8afc52&x-cos-security-token=EvBy2Dt4coAMZ2pFcLPvaHOqsUxVTr3a7ca49bc24f647f5ab7333b06629e4595NtmBnQXo_b31z4iIHSOWeXWamUO8cw5WOE-uaQr0captXhdP-GExUxfaIwxtrwrgOCp5J3GDjatvVL4yWCpT4InNLIRvZhqvBtko4ZfJfcjHSn5ta_X3jiB4IoaVrtAYdbHNmn965KbyazeDswrOMCKlCp_Uhx8xgFFyBoG6RIp_5XuA8_hTMAtqN-V29EuFszW66fMFu0b6rCbprQFImN97XE9X3ZDUZZbmrDj9_7Xx8Z_OnA1BzagKsxY2Q6x1MqohRoz-qv_TsoJa_i5Lag
+INFO:httpx:HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 400 Bad Request"
+ERROR:root:调用视觉理解API时出错: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-43e172f5-5fb6-960a-b605-697b4f8579b6', 'request_id': '43e172f5-5fb6-960a-b605-697b4f8579b6'}
+ERROR:root:错误详情: Traceback (most recent call last):
+  File "/data/home_work_math/main.py", line 123, in analyze_image_for_errors
+    response = await client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2589, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-43e172f5-5fb6-960a-b605-697b4f8579b6', 'request_id': '43e172f5-5fb6-960a-b605-697b4f8579b6'}
+
+ERROR:root:处理作业检查请求时发生未预期的错误: 500: 视觉理解服务调用失败: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-43e172f5-5fb6-960a-b605-697b4f8579b6', 'request_id': '43e172f5-5fb6-960a-b605-697b4f8579b6'}
+ERROR:root:错误详情: Traceback (most recent call last):
+  File "/data/home_work_math/main.py", line 123, in analyze_image_for_errors
+    response = await client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2589, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-43e172f5-5fb6-960a-b605-697b4f8579b6', 'request_id': '43e172f5-5fb6-960a-b605-697b4f8579b6'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/home_work_math/main.py", line 322, in check_homework_endpoint
+    vision_result = await analyze_image_for_errors(vision_client, image_url)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home_work_math/main.py", line 163, in analyze_image_for_errors
+    raise HTTPException(status_code=500, detail=f"视觉理解服务调用失败: {str(e)}")
+fastapi.exceptions.HTTPException: 500: 视觉理解服务调用失败: Error code: 400 - {'error': {'code': 'invalid_parameter_error', 'param': None, 'message': '<400> InternalError.Algo.InvalidParameter: Failed to download multimodal content', 'type': 'invalid_request_error'}, 'id': 'chatcmpl-43e172f5-5fb6-960a-b605-697b4f8579b6', 'request_id': '43e172f5-5fb6-960a-b605-697b4f8579b6'}
+
+INFO:     127.0.0.1:45568 - "POST /check-homework HTTP/1.1" 500 Internal Server Error
